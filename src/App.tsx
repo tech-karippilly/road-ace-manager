@@ -69,7 +69,7 @@ const App = () => {
             <DashboardLayout user={user} onLogout={handleLogout}>
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                <Route path="/dashboard" element={<DashboardHome />} />
+                <Route path="/dashboard" element={<DashboardHome role={user.role} />} />
                 <Route path="/franchises" element={<FranchisesPage />} />
                 <Route path="/drivers" element={<DriversPage />} />
                 <Route path="/staff" element={<StaffPage />} />
