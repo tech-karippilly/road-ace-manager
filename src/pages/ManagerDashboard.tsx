@@ -20,7 +20,7 @@ const ManagerDashboard = () => {
         <StatCard title="Active Drivers" value={activeDrivers.length} icon={<Users className="w-5 h-5" />} variant="success" />
         <StatCard title="Trips Today" value={todayTrips.length} icon={<MapPin className="w-5 h-5" />} variant="primary" />
         <StatCard title="Pending Trips" value={pendingTrips.length} icon={<Clock className="w-5 h-5" />} variant="warning" />
-        <StatCard title="In Progress" value={inProgressTrips.length} icon={<TrendingUp className="w-5 h-5" />} variant="info" />
+        <StatCard title="In Progress" value={inProgressTrips.length} icon={<TrendingUp className="w-5 h-5" />} variant="primary" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
