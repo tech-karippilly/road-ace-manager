@@ -6,9 +6,10 @@ import { Label } from '@/components/ui/label';
 
 interface LoginPageProps {
   onLogin: (email: string, password: string) => void;
+  onForgotPassword: () => void;
 }
 
-const LoginPage = ({ onLogin }: LoginPageProps) => {
+const LoginPage = ({ onLogin, onForgotPassword }: LoginPageProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -65,6 +66,16 @@ const LoginPage = ({ onLogin }: LoginPageProps) => {
               onChange={(e) => setPassword(e.target.value)}
               className="bg-secondary/50 border-border/50 h-11 focus:ring-primary/30"
             />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={onForgotPassword}
+              className="text-xs text-primary hover:underline"
+            >
+              Forgot Password?
+            </button>
           </div>
 
           <Button type="submit" className="w-full h-11 font-semibold text-sm gap-2">
