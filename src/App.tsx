@@ -12,6 +12,7 @@ import DriversPage from "./pages/DriversPage";
 import TripsPage from "./pages/TripsPage";
 import PayrollPage from "./pages/PayrollPage";
 import SettingsPage from "./pages/SettingsPage";
+import GlobalSettingsPage from "./pages/GlobalSettingsPage";
 import FranchisesPage from "./pages/FranchisesPage";
 import StaffPage from "./pages/StaffPage";
 import AttendancePage from "./pages/AttendancePage";
@@ -60,6 +61,7 @@ const App = () => {
                 <Route path="/payroll" element={<PayrollPage />} />
                 <Route path="/profile" element={<ProfilePage user={user} />} />
                 <Route path="/settings" element={<SettingsPage user={user} />} />
+                <Route path="/global-settings" element={<GlobalSettingsPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </DashboardLayout>
