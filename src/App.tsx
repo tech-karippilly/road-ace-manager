@@ -19,6 +19,9 @@ import FranchisesPage from "./pages/FranchisesPage";
 import StaffPage from "./pages/StaffPage";
 import AttendancePage from "./pages/AttendancePage";
 import ProfilePage from "./pages/ProfilePage";
+import LeavePage from "./pages/LeavePage";
+import TripRatingPage from "./pages/TripRatingPage";
+import SettlementPage from "./pages/SettlementPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -71,7 +74,10 @@ const App = () => {
                 <Route path="/drivers" element={<DriversPage />} />
                 <Route path="/staff" element={<StaffPage />} />
                 <Route path="/trips" element={<TripsPage />} />
+                <Route path="/trip-ratings" element={<TripRatingPage />} />
+                <Route path="/settlement" element={<SettlementPage />} />
                 <Route path="/attendance" element={<AttendancePage />} />
+                <Route path="/leave" element={<LeavePage />} />
                 <Route path="/payroll" element={<PayrollPage />} />
                 <Route path="/profile" element={<ProfilePage user={user} />} />
                 <Route path="/settings" element={<SettingsPage user={user} />} />

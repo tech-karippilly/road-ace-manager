@@ -17,6 +17,9 @@ import {
   ClipboardList,
   UserCircle,
   Globe,
+  CalendarOff,
+  Star,
+  IndianRupee,
 } from 'lucide-react';
 import { User, ROLE_LABELS } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -35,7 +38,10 @@ const navItems = [
   { path: '/drivers', label: 'Drivers', icon: Users, roles: ['super_admin', 'admin', 'manager', 'staff'] },
   { path: '/staff', label: 'Staff', icon: UserCheck, roles: ['super_admin', 'admin', 'manager'] },
   { path: '/trips', label: 'Trips', icon: MapPin, roles: ['super_admin', 'admin', 'manager', 'staff'] },
+  { path: '/trip-ratings', label: 'Trip Ratings', icon: Star, roles: ['super_admin', 'admin', 'manager'] },
+  { path: '/settlement', label: 'Settlement', icon: IndianRupee, roles: ['super_admin', 'admin', 'manager'] },
   { path: '/attendance', label: 'Attendance', icon: ClipboardList, roles: ['super_admin', 'admin', 'manager', 'staff'] },
+  { path: '/leave', label: 'Leave', icon: CalendarOff, roles: ['super_admin', 'admin', 'manager', 'staff'] },
   { path: '/payroll', label: 'Payroll', icon: Wallet, roles: ['super_admin', 'admin', 'manager'] },
   { path: '/profile', label: 'Profile', icon: UserCircle, roles: ['super_admin', 'admin', 'manager', 'staff'] },
   { path: '/settings', label: 'Settings', icon: Settings, roles: ['super_admin', 'admin'] },
