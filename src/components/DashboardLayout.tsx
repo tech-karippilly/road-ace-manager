@@ -16,6 +16,7 @@ import {
   UserCheck,
   ClipboardList,
   UserCircle,
+  Globe,
 } from 'lucide-react';
 import { User, ROLE_LABELS } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,7 @@ const navItems = [
   { path: '/payroll', label: 'Payroll', icon: Wallet, roles: ['super_admin', 'admin', 'manager'] },
   { path: '/profile', label: 'Profile', icon: UserCircle, roles: ['super_admin', 'admin', 'manager', 'staff'] },
   { path: '/settings', label: 'Settings', icon: Settings, roles: ['super_admin', 'admin'] },
+  { path: '/global-settings', label: 'Global Settings', icon: Globe, roles: ['super_admin'] },
 ];
 
 const DashboardLayout = ({ children, user, onLogout }: DashboardLayoutProps) => {
