@@ -16,10 +16,6 @@ import {
   UserCheck,
   ClipboardList,
   UserCircle,
-  Shield,
-  ChevronLeft,
-  Menu,
-  Bell,
 } from 'lucide-react';
 import { User, ROLE_LABELS } from '@/types';
 import { Button } from '@/components/ui/button';
