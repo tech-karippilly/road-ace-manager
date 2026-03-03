@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { User } from "@/types";
 import LoginPage from "./pages/LoginPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import DashboardLayout from "./components/DashboardLayout";
 import DashboardHome from "./pages/DashboardHome";
 import DriversPage from "./pages/DriversPage";
@@ -23,7 +25,7 @@ const queryClient = new QueryClient();
 
 const App = () => {
   const [user, setUser] = useState<User | null>(null);
-
+  const [authPage, setAuthPage] = useState<'login' | 'forgot' | 'reset'>('login');
   const handleLogin = (email: string, _password: string) => {
     // Demo login - creates a mock user
     setUser({
@@ -36,6 +38,7 @@ const App = () => {
 
   const handleLogout = () => {
     setUser(null);
+    setAuthPage('login');
   };
 
   return (
@@ -46,7 +49,18 @@ const App = () => {
         <BrowserRouter>
           {!user ? (
             <Routes>
-              <Route path="*" element={<LoginPage onLogin={handleLogin} />} />
+              <Route path="*" element={
+                authPage === 'forgot' ? (
+                  <ForgotPasswordPage onBack={() => setAuthPage('login')} />
+                ) : authPage === 'reset' ? (
+                  <ResetPasswordPage onBackToLogin={() => setAuthPage('login')} />
+                ) : (
+                  <LoginPage
+                    onLogin={handleLogin}
+                    onForgotPassword={() => setAuthPage('forgot')}
+                  />
+                )
+              } />
             </Routes>
           ) : (
             <DashboardLayout user={user} onLogout={handleLogout}>
