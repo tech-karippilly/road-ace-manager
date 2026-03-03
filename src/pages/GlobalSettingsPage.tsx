@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, UserPlus, ShieldCheck, Plus, Trash2, Edit } from 'lucide-react';
+import { Globe, UserPlus, ShieldCheck, Plus, Trash2, Edit, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 import { UserRole, ROLE_LABELS } from '@/types';
 import { toast } from 'sonner';
 
@@ -19,11 +20,21 @@ interface AdminUser {
   createdAt: string;
 }
 
-interface RoleConfig {
-  role: UserRole;
-  description: string;
-  permissions: string[];
-}
+const ALL_PERMISSIONS = [
+  'Dashboard',
+  'Franchises',
+  'Drivers',
+  'Staff',
+  'Trips',
+  'Trip Ratings',
+  'Settlement',
+  'Attendance',
+  'Leave',
+  'Payroll',
+  'Profile',
+  'Settings',
+  'Global Settings',
+];
 
 const mockAdmins: AdminUser[] = [
   { id: '1', name: 'Arjun Mehta', email: 'arjun@drybros.com', role: 'super_admin', status: 'active', createdAt: '2024-01-10' },
@@ -32,33 +43,26 @@ const mockAdmins: AdminUser[] = [
   { id: '4', name: 'Anita Desai', email: 'anita@drybros.com', role: 'staff', status: 'inactive', createdAt: '2024-09-01' },
 ];
 
-const roleConfigs: RoleConfig[] = [
-  {
-    role: 'super_admin',
-    description: 'Full system access with all permissions',
-    permissions: ['Dashboard', 'Franchises', 'Drivers', 'Staff', 'Trips', 'Attendance', 'Payroll', 'Settings', 'Global Settings', 'Admin Management', 'Role Management'],
-  },
-  {
-    role: 'admin',
-    description: 'Administrative access with most permissions',
-    permissions: ['Dashboard', 'Franchises', 'Drivers', 'Staff', 'Trips', 'Attendance', 'Payroll', 'Settings'],
-  },
-  {
-    role: 'manager',
-    description: 'Operational management access',
-    permissions: ['Dashboard', 'Drivers', 'Staff', 'Trips', 'Attendance', 'Payroll'],
-  },
-  {
-    role: 'staff',
-    description: 'Basic operational access',
-    permissions: ['Dashboard', 'Drivers', 'Trips', 'Attendance'],
-  },
-];
+const defaultRolePermissions: Record<UserRole, string[]> = {
+  super_admin: [...ALL_PERMISSIONS],
+  admin: ['Dashboard', 'Franchises', 'Drivers', 'Staff', 'Trips', 'Trip Ratings', 'Settlement', 'Attendance', 'Leave', 'Payroll', 'Profile', 'Settings'],
+  manager: ['Dashboard', 'Drivers', 'Staff', 'Trips', 'Trip Ratings', 'Settlement', 'Attendance', 'Leave', 'Payroll', 'Profile'],
+  staff: ['Dashboard', 'Drivers', 'Trips', 'Attendance', 'Leave', 'Profile'],
+};
+
+const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
+  super_admin: 'Full system access with all permissions',
+  admin: 'Administrative access with most permissions',
+  manager: 'Operational management access',
+  staff: 'Basic operational access',
+};
 
 const GlobalSettingsPage = () => {
   const [admins, setAdmins] = useState<AdminUser[]>(mockAdmins);
   const [createOpen, setCreateOpen] = useState(false);
   const [newAdmin, setNewAdmin] = useState({ name: '', email: '', role: 'admin' as UserRole });
+  const [rolePermissions, setRolePermissions] = useState<Record<UserRole, string[]>>(defaultRolePermissions);
+  const [editingRole, setEditingRole] = useState<UserRole | null>(null);
 
   const handleCreateAdmin = () => {
     if (!newAdmin.name || !newAdmin.email) {
@@ -87,6 +91,22 @@ const GlobalSettingsPage = () => {
   const handleToggleStatus = (id: string) => {
     setAdmins(admins.map((a) => a.id === id ? { ...a, status: a.status === 'active' ? 'inactive' : 'active' } : a));
     toast.success('Status updated');
+  };
+
+  const togglePermission = (role: UserRole, permission: string) => {
+    if (role === 'super_admin') return; // Super admin always has all permissions
+    setRolePermissions((prev) => {
+      const current = prev[role];
+      const updated = current.includes(permission)
+        ? current.filter((p) => p !== permission)
+        : [...current, permission];
+      return { ...prev, [role]: updated };
+    });
+  };
+
+  const handleSavePermissions = (role: UserRole) => {
+    setEditingRole(null);
+    toast.success(`Permissions for ${ROLE_LABELS[role]} updated successfully`);
   };
 
   return (
@@ -217,25 +237,60 @@ const GlobalSettingsPage = () => {
         <TabsContent value="roles" className="space-y-4">
           <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Role Permissions</h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {roleConfigs.map((config) => (
-              <div key={config.role} className="glass-card rounded-xl p-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-primary" />
-                    <h3 className="font-semibold">{ROLE_LABELS[config.role]}</h3>
+            {(['super_admin', 'admin', 'manager', 'staff'] as UserRole[]).map((role) => {
+              const isEditing = editingRole === role;
+              const permissions = rolePermissions[role];
+              return (
+                <div key={role} className="glass-card rounded-xl p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-primary" />
+                      <h3 className="font-semibold">{ROLE_LABELS[role]}</h3>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Badge variant="outline" className="text-xs font-mono">{role}</Badge>
+                      {role !== 'super_admin' && (
+                        isEditing ? (
+                          <Button size="sm" variant="default" className="h-7 text-xs gap-1" onClick={() => handleSavePermissions(role)}>
+                            <Save className="w-3 h-3" /> Save
+                          </Button>
+                        ) : (
+                          <Button size="sm" variant="outline" className="h-7 text-xs gap-1" onClick={() => setEditingRole(role)}>
+                            <Edit className="w-3 h-3" /> Edit
+                          </Button>
+                        )
+                      )}
+                    </div>
                   </div>
-                  <Badge variant="outline" className="text-xs font-mono">{config.role}</Badge>
+                  <p className="text-sm text-muted-foreground">{ROLE_DESCRIPTIONS[role]}</p>
+
+                  {isEditing ? (
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      {ALL_PERMISSIONS.map((perm) => (
+                        <label
+                          key={perm}
+                          className="flex items-center gap-2 text-sm cursor-pointer hover:bg-secondary/50 rounded px-2 py-1.5 transition-colors"
+                        >
+                          <Checkbox
+                            checked={permissions.includes(perm)}
+                            onCheckedChange={() => togglePermission(role, perm)}
+                          />
+                          <span>{perm}</span>
+                        </label>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-1.5">
+                      {permissions.map((perm) => (
+                        <Badge key={perm} variant="secondary" className="text-xs">
+                          {perm}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <p className="text-sm text-muted-foreground">{config.description}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {config.permissions.map((perm) => (
-                    <Badge key={perm} variant="secondary" className="text-xs">
-                      {perm}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </TabsContent>
 
