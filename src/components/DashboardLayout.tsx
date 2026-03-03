@@ -12,6 +12,14 @@ import {
   ChevronLeft,
   Menu,
   Bell,
+  Building2,
+  UserCheck,
+  ClipboardList,
+  UserCircle,
+  Shield,
+  ChevronLeft,
+  Menu,
+  Bell,
 } from 'lucide-react';
 import { User, ROLE_LABELS } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -26,9 +34,13 @@ interface DashboardLayoutProps {
 
 const navItems = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['super_admin', 'admin', 'manager', 'staff'] },
+  { path: '/franchises', label: 'Franchises', icon: Building2, roles: ['super_admin', 'admin'] },
   { path: '/drivers', label: 'Drivers', icon: Users, roles: ['super_admin', 'admin', 'manager', 'staff'] },
+  { path: '/staff', label: 'Staff', icon: UserCheck, roles: ['super_admin', 'admin', 'manager'] },
   { path: '/trips', label: 'Trips', icon: MapPin, roles: ['super_admin', 'admin', 'manager', 'staff'] },
+  { path: '/attendance', label: 'Attendance', icon: ClipboardList, roles: ['super_admin', 'admin', 'manager', 'staff'] },
   { path: '/payroll', label: 'Payroll', icon: Wallet, roles: ['super_admin', 'admin', 'manager'] },
+  { path: '/profile', label: 'Profile', icon: UserCircle, roles: ['super_admin', 'admin', 'manager', 'staff'] },
   { path: '/settings', label: 'Settings', icon: Settings, roles: ['super_admin', 'admin'] },
 ];
 

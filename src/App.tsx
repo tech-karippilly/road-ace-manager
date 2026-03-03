@@ -12,6 +12,10 @@ import DriversPage from "./pages/DriversPage";
 import TripsPage from "./pages/TripsPage";
 import PayrollPage from "./pages/PayrollPage";
 import SettingsPage from "./pages/SettingsPage";
+import FranchisesPage from "./pages/FranchisesPage";
+import StaffPage from "./pages/StaffPage";
+import AttendancePage from "./pages/AttendancePage";
+import ProfilePage from "./pages/ProfilePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -48,9 +52,13 @@ const App = () => {
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 <Route path="/dashboard" element={<DashboardHome />} />
+                <Route path="/franchises" element={<FranchisesPage />} />
                 <Route path="/drivers" element={<DriversPage />} />
+                <Route path="/staff" element={<StaffPage />} />
                 <Route path="/trips" element={<TripsPage />} />
+                <Route path="/attendance" element={<AttendancePage />} />
                 <Route path="/payroll" element={<PayrollPage />} />
+                <Route path="/profile" element={<ProfilePage user={user} />} />
                 <Route path="/settings" element={<SettingsPage user={user} />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
